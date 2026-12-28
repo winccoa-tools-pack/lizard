@@ -3,6 +3,8 @@ import platform
 from unittest.mock import patch
 from lizard import get_all_source_files
 import os
+import tempfile
+from pathlib import Path
 
 
 def which_system():
@@ -25,6 +27,33 @@ def _wire_gitignore_fs_mocks(mock_exists, mock_relpath):
 
 
 class TestFilesFilter(unittest.TestCase):
+    def test_ctrl_files_are_discovered_and_analyzed(self):
+        from lizard import analyze_file
+
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "Example.CTL"
+            source.write_text(
+                "class Example {\n"
+                "  public Example(int value) {}\n"
+                "  public int choose(int value) {\n"
+                "    if (value > 0) return 1;\n"
+                "    return 0;\n"
+                "  }\n"
+                "};\n",
+                encoding="utf-8",
+            )
+            for languages in ([], ["cpp"], ["ctrl"]):
+                with self.subTest(languages=languages):
+                    self.assertEqual([str(source)], list(get_all_source_files(
+                        [directory], [], languages, use_gitignore=False)))
+
+            functions = analyze_file(str(source)).function_list
+            self.assertEqual(
+                [("Example::Example", 1, 1, 2), ("Example::choose", 1, 2, 3)],
+                [(f.name, f.parameter_count, f.cyclomatic_complexity, f.start_line)
+                 for f in functions],
+            )
+
     @patch.object(os, "walk")
     def test_no_matching(self, mock_os_walk):
         mock_os_walk.return_value = []
