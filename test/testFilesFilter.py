@@ -42,7 +42,7 @@ class TestFilesFilter(unittest.TestCase):
                 "};\n",
                 encoding="utf-8",
             )
-            for languages in ([], ["cpp"]):
+            for languages in ([], ["cpp"], ["ctrl"]):
                 with self.subTest(languages=languages):
                     self.assertEqual([str(source)], list(get_all_source_files(
                         [directory], [], languages, use_gitignore=False)))

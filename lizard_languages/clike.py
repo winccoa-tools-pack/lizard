@@ -49,7 +49,7 @@ class CLikeReader(CodeReader, CCppCommentsMixin):
 
     has_do_while = True
     ext = ["c", "cpp", "cc", "cxx", "h", "hh", "hpp", "ctl"]
-    language_names = ['cpp', 'c']
+    language_names = ['cpp', 'c', 'ctrl']
     macro_pattern = _MACRO_PATTERN
     semicolon_terminated_branches = True
 
@@ -65,7 +65,7 @@ class CLikeReader(CodeReader, CCppCommentsMixin):
         """Whether ``operator`` names a C++ operator rather than a C identifier."""
         filename = self.context.fileinfo.filename
         return filename.endswith('.C') or filename.lower().endswith(
-            ('.cpp', '.cc', '.cxx', '.hpp', '.hh', '.mm'))
+            ('.cpp', '.cc', '.cxx', '.hpp', '.hh', '.mm', '.ctl'))
 
     @property
     def operator_comma_followers(self):
