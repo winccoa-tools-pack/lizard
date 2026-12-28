@@ -48,7 +48,7 @@ class CLikeReader(CodeReader, CCppCommentsMixin):
     ''' This is the reader for C, C++ and Java. '''
 
     has_do_while = True
-    ext = ["c", "cpp", "cc", "cxx", "h", "hh", "hpp"]
+    ext = ["c", "cpp", "cc", "cxx", "h", "hh", "hpp", "ctl"]
     language_names = ['cpp', 'c']
     macro_pattern = _MACRO_PATTERN
     semicolon_terminated_branches = True

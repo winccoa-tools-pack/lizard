@@ -49,6 +49,10 @@ A list of supported languages:
 -  VueJS
 -  Zig
 
+This fork also discovers WinCC OA CTRL ``.ctl`` files and analyzes them with
+the C/C++ reader. Results are heuristic and do not provide CTRL syntax
+validation or a CTRL/CTRL++ abstract syntax tree. WinCC OA is not required.
+
 By default lizard will search for any source code that it knows and mix
 all the results together. This might not be what you want. You can use
 the "-l" option to select language(s).
